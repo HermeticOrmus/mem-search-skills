@@ -19,6 +19,8 @@
 
 A single instruction file that teaches Claude how to recall past work from claude-mem cheaply: search for an index, filter to the few results that matter, then fetch full details only for those.
 
+Install it with one line: see [Install](#install).
+
 ## The problem
 
 Memory across sessions is only useful if recalling it is cheap. The naive approach, fetch every matching observation and read it all, spends the expensive call on results you were going to discard anyway. On a project with hundreds of stored observations, that is the difference between a few hundred tokens and tens of thousands.
@@ -41,6 +43,53 @@ Full content: [`CLAUDE.md`](CLAUDE.md). Worked walkthroughs: [`EXAMPLES.md`](EXA
 
 This skill requires the [claude-mem](https://github.com/thedotmack/claude-mem) MCP. It assumes the `search`, `timeline`, and `get_observations` tools are available. Install claude-mem first; these files then tell Claude how to use it well.
 
+### As a Claude Code plugin, one line
+
+This repo is a plugin marketplace with one plugin, `mem-search-skills`, which carries the skill in [`skills/mem-search/`](skills/mem-search/).
+
+```bash
+claude plugin install mem-search-skills --marketplace HermeticOrmus/mem-search-skills
+```
+
+The same in two steps:
+
+```bash
+claude plugin marketplace add HermeticOrmus/mem-search-skills
+claude plugin install mem-search-skills@mem-search-skills
+```
+
+Check what was installed:
+
+```bash
+claude plugin details mem-search-skills
+```
+
+It lists `Skills (1)  mem-search`. A plugin skill carries the plugin's name, so in a session it is `/mem-search-skills:mem-search`.
+
+### With the skills CLI, one line
+
+The [`skills`](https://skills.sh/docs) CLI copies the skill into `~/.claude/skills/mem-search`:
+
+```bash
+npx skills add HermeticOrmus/mem-search-skills -g -a claude-code -y
+```
+
+To see what the repo holds before you install:
+
+```bash
+npx skills add HermeticOrmus/mem-search-skills --list
+```
+
+### By hand, the fallback
+
+Clone the repo and copy the skill folder into your personal skills directory:
+
+```bash
+git clone https://github.com/HermeticOrmus/mem-search-skills.git
+mkdir -p ~/.claude/skills
+cp -r mem-search-skills/skills/mem-search ~/.claude/skills/
+```
+
 ### As a project CLAUDE.md
 
 Drop [`CLAUDE.md`](CLAUDE.md) at the root of your repository. Claude Code picks it up automatically. Merge with existing project instructions if any.
@@ -48,10 +97,6 @@ Drop [`CLAUDE.md`](CLAUDE.md) at the root of your repository. Claude Code picks 
 ```bash
 curl -o CLAUDE.md https://raw.githubusercontent.com/HermeticOrmus/mem-search-skills/main/CLAUDE.md
 ```
-
-### As a Claude Code skill
-
-The same content is packaged as a skill under [`skills/mem-search/`](skills/mem-search/) for `~/.claude/skills/`. See the `SKILL.md` inside for installation.
 
 ### In Cursor
 
