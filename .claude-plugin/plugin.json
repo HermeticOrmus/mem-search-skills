@@ -1,0 +1,12 @@
+{
+  "name": "mem-search-skills",
+  "description": "One skill for searching claude-mem's cross-session memory: search, filter, then fetch",
+  "author": {
+    "name": "HermeticOrmus",
+    "url": "https://github.com/HermeticOrmus"
+  },
+  "homepage": "https://github.com/HermeticOrmus/mem-search-skills",
+  "repository": "https://github.com/HermeticOrmus/mem-search-skills",
+  "license": "MIT",
+  "keywords": ["claude-mem", "memory", "search", "tokens", "skills"]
+}

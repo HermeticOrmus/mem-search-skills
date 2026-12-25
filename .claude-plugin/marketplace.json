@@ -1,0 +1,15 @@
+{
+  "name": "mem-search-skills",
+  "description": "One skill for searching claude-mem's cross-session memory with Claude Code",
+  "owner": {
+    "name": "HermeticOrmus",
+    "url": "https://github.com/HermeticOrmus"
+  },
+  "plugins": [
+    {
+      "name": "mem-search-skills",
+      "source": "./",
+      "description": "One skill for searching claude-mem's cross-session memory: search, filter, then fetch"
+    }
+  ]
+}
